@@ -7,3 +7,37 @@
 .retry-box{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;padding:10px;border-radius:8px;background:#fff2ed;color:#a4503a;font-size:10px;line-height:1.4}.retry-box .outline-btn{flex:none}
 .reset-dialog[open]{margin:auto;max-width:min(460px,92vw);border:0;border-radius:18px;padding:28px}.reset-dialog h2{font-size:22px;font-weight:700}.reset-dialog p{margin:15px 0;line-height:1.55}.reset-dialog button{margin:4px}.reset-dialog::backdrop{background:#171625aa}
 .live-stage[open]{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;overflow:auto;padding:clamp(25px,5vh,68px) 6vw;color:#fff;text-align:center;background:radial-gradient(ellipse at top left,#53385f,transparent 65%),#161928}.live-stage header svg{margin:auto;color:#ffca73}.live-stage header p,.live-stage footer{letter-spacing:.1em;color:#d8cbdf;margin:12px}.live-stage h1{font:800 clamp(36px,6vw,88px)/1.1 Manrope,sans-serif;letter-spacing:-.055em}.live-stage ol{max-width:900px;margin:3vh auto;display:grid;gap:1vh}.live-stage li{display:grid;grid-template-columns:auto 1fr auto;gap:3vw;align-items:center;text-align:left;background:#ffffff13;padding:1.3vh 3vw;border-radius:12px;font-size:clamp(18px,3.3vh,40px)}.live-stage li:first-child{background:#ffce83;color:#322436}.live-stage strong{overflow-wrap:anywhere}.stage-close{display:block;margin-left:auto;color:#eee;font-size:12px}.result-score{background:linear-gradient(130deg,#22263d,#4c3657);color:white}.result-score .score-number,.result-score .score-detail{color:white}.result-score .score-label{color:#efcbab}.dash-actions{flex-wrap:wrap}
+
+/* The night-sky game board surrounds the brighter playable cards. */
+body:has(.view-home), body:has(.view-game), body:has(.view-result) {
+  background-color:#17172d;
+  background-image:radial-gradient(circle at 12% 18%,#46376d 0,transparent 36%),radial-gradient(circle at 88% 70%,#273d55 0,transparent 38%),radial-gradient(#ffffff20 1px,transparent 1px);
+  background-size:auto,auto,22px 22px;
+}
+:is(.view-home,.view-game,.view-result) :is(.brand,.admin-link,.back-btn,.hero h1,.result-wrap h1){color:#fff6e7}
+:is(.view-home,.view-game,.view-result) :is(.site-footer,.topbar){border-color:#ffffff24}
+:is(.view-home,.view-game,.view-result) :is(.event-pill,.site-footer,.game-caption,.result-copy,.hero-text,.stat-row span,.progress-meta,.progress-meta b){color:#dbd8ec}
+.hero h1 span,.result-wrap h1 span{color:#ffba72}
+.hero .eyebrow,.result-kicker{color:#ffd486}
+.hero-note,.hero-note b{color:#e5dff5}
+.hero .start-card{border:3px solid #362f4f;box-shadow:6px 7px 0 #a699d3;background:#fffcf5}
+.start-card .primary-btn,.result-button{background:#7444cc;box-shadow:0 4px 0 #422476;font-size:14px}
+.game-wrap{--accent:#9fe3bf;--ink:#204c3c}
+.level-2{--accent:#ffc788;--ink:#6b391a}
+.level-3{--accent:#c8aff8;--ink:#422969}
+.stage{background:#26253e;border-color:#444058;color:#e4dfec}
+.stage.active{background:var(--accent);border-color:var(--accent);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.quest-track{display:flex;gap:4px;margin:12px 0 22px}
+.quest-track i{background:#454158;height:8px;flex:1;border-radius:4px}
+.quest-track i:nth-child(4n):not(:last-child){margin-right:7px}
+.quest-track .passed{background:var(--accent)}
+.quest-track .current{background:#fffcf5;box-shadow:0 0 8px var(--accent)}
+.question-card{border-top:6px solid var(--accent);box-shadow:0 7px 0 #423b55;animation:deal-in .24s ease-out}
+.answer-option{font-size:14px;border-bottom-width:3px}
+.score-chip{background:#ffde94;color:#563a17;animation:xp-pop .32s ease-out}
+.streak{color:#ffd595}.victory-medal{display:grid;place-items:center;width:78px;height:78px;margin:0 auto 20px;background:#ffe2a2;color:#775021;border:5px double #a87231;border-radius:50%;box-shadow:0 0 0 7px #ffc46e24,0 0 55px #ffc46e26;animation:xp-pop .5s ease-out}
+.result-score{border:1px solid #ffce903f;background:linear-gradient(120deg,#393355,#252640)}
+.result-score .score-number{color:#ffd58d}.achievement-badge{background:#f1e9ff;color:#543577}
+@keyframes deal-in{from{transform:translateY(8px);opacity:.7}to{transform:none;opacity:1}}
+@keyframes xp-pop{50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
